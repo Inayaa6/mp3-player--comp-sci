@@ -1,15 +1,21 @@
 import pygame
-pygame.mixer.music.load()
-songs = {"Piano"}
-load(filename)
-load(fileobj, namehint="pianoonemp3")
 
+playlist = {
+    "name": "piano one",
+    "file": "pianoone.mp3"
+}
+
+
+pygame.init()
+pygame.mixer.init()
 
 def music():
-    while True:
-        y= int(input("Type a number from 1-3 (inclusive) to play a song"))
-        if y == 1:
-            pygame.mixer.music.load("pianoone.mp3")
+        y= input("Type a number from 1-3 (inclusive) to play a song ")
+        while True:
+            if y == "1":
+                pygame.mixer.music.load(playlist["file"])
+                pygame.mixer.music.play()
+                pygame.time.Clock().tick(100)
 music()
 
 
