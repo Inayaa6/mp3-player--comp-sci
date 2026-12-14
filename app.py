@@ -10,16 +10,15 @@ pygame.init()
 pygame.mixer.init()
 
 def music():
-        y= input("Type a number from 1-3 (inclusive) to play a song ")
-        while True:
-            if y == "1":
+        y= input("Type a number from 0-2 (inclusive) to play a song ")
+        for song in playlist():
+                if y == .lower
                 pygame.mixer.music.load(playlist["file"])
                 pygame.mixer.music.play()
-                pygame.time.Clock().tick(100)
+                pygame.mixer.music.set_volume(100)
+                pygame.time.Clock().tick(1000)
+                pygame.mixer.music.get_busy
 music()
-
-
-
 
 
 
