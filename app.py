@@ -1,23 +1,24 @@
 import pygame
 
-playlist = {
+playlist = [
+{
     "name": "piano one",
     "file": "pianoone.mp3"
 }
-
+]
 
 pygame.init()
 pygame.mixer.init()
 
 def music():
-        y= input("Type a number from 0-2 (inclusive) to play a song ")
-        for song in playlist():
-                if y == .lower
-                pygame.mixer.music.load(playlist["file"])
-                pygame.mixer.music.play()
-                pygame.mixer.music.set_volume(100)
-                pygame.time.Clock().tick(1000)
-                pygame.mixer.music.get_busy
+    for index, playlist in enumerate():
+        print(index, playlist["name"])
+    y= int(input("Type a number from 0-2 (inclusive) to play a song "))
+    pygame.mixer.music.load(playlist[y["file"]])
+    pygame.mixer.music.play()
+    pygame.mixer.music.set_volume(100)
+    pygame.time.Clock().tick(100)
+    pygame.mixer.music.get_busy
 music()
 
 
@@ -27,7 +28,7 @@ music()
 
 
 
-
+#i love compsci
 
 #the below jibberish comes last
 
