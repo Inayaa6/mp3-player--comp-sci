@@ -1,10 +1,19 @@
 import pygame
 
 playlist = [
-{
-    "name": "piano one",
-    "file": "pianoone.mp3"
-}
+    {
+        "name": "piano one",
+        "file": "pianoone.mp3"
+    },
+    {
+        "name": "La Campanella",
+        "file": "La Campanella.mp3"
+    },
+    {
+        "name": "Butterfly",
+        "file": "Butterfly.mp3",
+        "image": "butterfly.webp"
+    }
 ]
 
 pygame.init()
@@ -13,29 +22,25 @@ pygame.mixer.init()
 def music():
     while True:
         y= int(input("Type a number from 0-2 (inclusive) to play a song (type stop to end the music) "))
-        pygame.mixer.music.load(playlist[y]["file"])
+        pygame.mixer.music.load(playlist[y]["file"], playlist[y]["image"])
         pygame.mixer.music.set_volume(100)
         pygame.time.Clock().tick(100)
         pygame.mixer.music.play()
-        if y=="stop":
-            False
         while pygame.mixer.music.get_busy:
-            x= input("type 'stop' to stop the music")
+            x = input("type 'pause' to stop the music ('unpause' will unpause the music). Type 'skip to go to the next song ")
+            x.lower
+            if x=="pause":
+                pygame.mixer.music.pause()
+            if x == "unpause":
+                pygame.mixer.music.unpause()
+            if x == "skip":
+                pygame.mixer.music.load(playlist[y+1]["file"], playlist[y+1]["image"])
+                pygame.mixer.music.set_volume(100)
+                pygame.time.Clock().tick(100)
+                pygame.mixer.music.play()
 music()
 
-
-
-
-
-
-
-
-#i love compsci
-
-#the below jibberish comes last
-
-
-""" import tkinter as tk
+import tkinter as tk
 
 window = tk.Tk()
 window.geometry("300x200")
@@ -123,5 +128,3 @@ submit = tk.Button(
 submit.pack(pady=10)
 
 window.mainloop()
-
- """
